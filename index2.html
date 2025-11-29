@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Engenharia de Software</title>
+    <!-- Tailwind CSS CDN para um design moderno e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração de tema do Tailwind para cores profissionais -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4f46e5', // Indigo vibrante
+                        'secondary': '#10b981', // Esmeralda para destaque
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Importação da fonte Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        /* Estilos customizados para o scroll suave */
+        html { scroll-behavior: smooth; }
+        /* Estilo para links de projeto para melhor interação visual */
+        .project-link { transition: transform 0.2s, box-shadow 0.2s; }
+        .project-link:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+    </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans transition-colors duration-500">
+
+    <!-- Header e Navegação Fixa -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-gray-900/95 shadow-md backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-3x1 font-bold text-primary dark:text-secondary">
+                Eng.Alice de Moraes.<span class="text-gray-900 dark:text-gray-100">Dev</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <!-- Links de Navegação -->
+                <a href="#sobre" class="text-sm font-medium hover:text-primary dark:hover:text-secondary transition">Sobre</a>
+                <a href="#projetos" class="text-sm font-medium hover:text-primary dark:hover:text-secondary transition">Projetos</a>
+                <a href="#habilidades" class="text-sm font-medium hover:text-primary dark:hover:text-secondary transition">Skills</a>
+                <a href="#contato" class="text-sm font-medium hover:text-primary dark:hover:text-secondary transition">Contato</a>
+                
+                <!-- Botão de Dark Mode (Sol/Lua) -->
+                <button id="darkModeToggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-yellow-400 hover:ring-2 ring-primary transition duration-300">
+                    <!-- Ícone padrão: Sol (aparece no modo light, indica que pode ir para dark) -->
+                    <svg id="sunIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <!-- Ícone alternativo: Lua (aparece no modo dark, indica que pode ir para light) -->
+                    <svg id="moonIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- Seção 1: Sobre Mim e Pitch -->
+        <section id="sobre" class="pt-10">
+            <div class="lg:flex lg:items-center lg:justify-between">
+                <div class="lg:w-2/3">
+                    <h1 class="text-5xl font-extrabold text-gray-900 dark:text-gray-100 leading-tight mb-4">
+                        Alice de Moraes
+                    </h1>
+                    <p class="text-2xl font-medium text-primary dark:text-secondary mb-6">
+                        Engenheira de Software em Formação
+                    </p>
+                    
+                    <!-- Elevator Pitch -->
+                    <blockquote class="border-l-4 border-primary dark:border-secondary pl-4 py-2 italic text-lg text-gray-600 dark:text-gray-300 mb-8 bg-gray-100 dark:bg-gray-800 rounded-lg p-4">
+                        <p class="mb-2">"Estudante de Engenharia de Software com formatura prevista para Maio/2026 e foco em desenvolvimento **Full-Stack**, especializada na construção de aplicações que equilibram performance e usabilidade."</p>
+                        <p class="mb-2">"Sou movida pela arquitetura de sistemas e pela implementação de soluções escaláveis e eficientes."</p>
+                        <p>"Busco uma oportunidade de estágio para aplicar minhas habilidades em um ambiente de desenvolvimento ágil e de alta exigência técnica."</p>
+                    </blockquote>
+
+                    <!-- KPIs Destacados -->
+                    <h2 class="text-xl font-semibold mb-4 text-gray-700 dark:text-gray-200 border-b border-gray-300 dark:border-gray-700 pb-2">Meu Foco de Impacto:</h2>
+                    <ul class="space-y-3 text-gray-600 dark:text-gray-400">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 mr-2 text-secondary flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            **Qualidade do Código:** "Em meus projetos, mantive uma cobertura de testes unitários (JUnit/Jest) consistentemente acima de 85%, garantindo a estabilidade e facilitando o refactoring."
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 mr-2 text-secondary flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            **Velocidade de Entrega:** "Utilizei metodologias Kanban/Scrum para gerenciar o backlog de funcionalidades, entregando em média 4 a 6 *features* completas por sprint de duas semanas em projetos complexos."
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 mr-2 text-secondary flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 21h7a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414a1 1 0 00-.707-.293H7a2 2 0 00-2 2v11a2 2 0 002 2z"></path></svg>
+                            **Resolução de Bugs:** "Implementei logging estruturado para acelerar a identificação de erros, reduzindo em 30% o tempo médio de resolução de bugs críticos reportados durante a fase de testes."
+                        </li>
+                    </ul>
+                </div>
+                <!-- Placeholder para Imagem ou Avatar -->
+                <div class="mt-8 lg:mt-0 lg:w-1/3 flex justify-center">
+                    <div class="w-64 h-64 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center text-4xl text-gray-500 border-4 border-primary dark:border-secondary shadow-lg">
+                        Foto / Avatar
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 2: Projetos -->
+        <section id="projetos" class="pt-10">
+            <h2 class="text-3xl font-bold border-b-2 border-primary dark:border-secondary pb-2 mb-8">
+                Projetos Destacados
+            </h2>
+            <div class="space-y-12">
+                
+                <!-- PROJETO 1: COMPLEXO (Microsserviços) -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg project-link">
+                    <h3 class="text-2xl font-bold text-primary dark:text-secondary mb-3">
+                        1. Sistema de E-Commerce (Arquitetura Distribuída)
+                    </h3>
+                    <p class="text-sm font-mono text-gray-500 dark:text-gray-400 mb-4">Java 17 / Spring Boot / PostgreSQL / Docker</p>
+                    <p class="mb-4">**Problema e Solução:** O desafio era criar um sistema de e-commerce com arquitetura desacoplada capaz de gerenciar catálogos complexos, inventário em tempo real e processamento seguro de pagamentos. A solução foi um sistema robusto dividido em três serviços: Catálogo, Usuários e Pagamento, todos comunicando-se via API REST, promovendo alta disponibilidade e fácil manutenção.</p>
+                    
+                    <ul class="space-y-2 text-sm">
+                        <li class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">**Minha Contribuição Específica:** Fui responsável pela concepção e desenvolvimento completo do microsserviço de **Catálogo**, incluindo modelagem de dados, endpoints CRUD para produtos e a lógica de busca avançada otimizada por índices.</li>
+                        <li class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">**Desafios Técnicos Superados:** Enfrentei o desafio de garantir a **consistência transacional** entre o serviço de Pagamento e o de Inventário. Resolvi isso implementando o padrão de compensação de transações (Saga Pattern simplificado), assegurando que, em caso de falha no inventário, o pagamento fosse estornado corretamente.</li>
+                        <li class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">**Resultados e Impacto (Métricas):** O sistema suportou simulações de até 50 requisições simultâneas sem degradação perceptível de performance. A arquitetura modular implementada resultou em um tempo de *onboarding* para novos desenvolvedores de apenas 3 dias, devido à separação clara de responsabilidades.</li>
+                    </ul>
+
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-primary dark:text-secondary hover:underline font-semibold">Ver Código (GitHub)</a>
+                        <a href="#" class="text-primary dark:text-secondary hover:underline font-semibold">Ver Demo (Deploy)</a>
+                    </div>
+                </div>
+
+                <!-- PROJETO 2: COLABORAÇÃO (Ferramenta Ágil) -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg project-link">
+                    <h3 class="text-2xl font-bold text-primary dark:text-secondary mb-3">
+                        2. Ferramenta de Gerenciamento de Tarefas Ágeis (Colaborativo)
+                    </h3>
+                    <p class="text-sm font-mono text-gray-500 dark:text-gray-400 mb-4">Python / Flask / HTML / Tailwind CSS / Git Flow</p>
+                    <p class="mb-4">**Problema e Solução:** Precisávamos de uma plataforma de gestão de projetos para a equipe acadêmica que suportasse o fluxo de trabalho Kanban, notificações por email e autenticação de usuários. Criamos um SaaS (Software as a Service) simplificado que permitia a criação de quadros, movimentação de tarefas e atribuição de responsabilidades.</p>
+                    
+                    <ul class="space-y-2 text-sm">
+                        <li class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">**Minha Contribuição Específica:** Liderei a integração do **fluxo de trabalho Git**, estabelecendo um padrão de *branching* (Git Flow simplificado) e realizando todos os *code reviews* (Pull Requests). Fui a principal responsável pelo módulo de **Autenticação e Autorização**, utilizando JWT para segurança das rotas da API.</li>
+                        <li class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">**Desafios Técnicos Superados:** Gerenciar conflitos de merge e garantir a coesão do código em um time de 4 pessoas foi o principal desafio. Solucionei isso através da implementação de **Hooks de Pré-commit** (via Husky ou similar) para forçar o linting e a formatação antes do push, o que reduziu os conflitos de integração em 40%.</li>
+                        <li class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">**Resultados e Impacto (Métricas):** O projeto foi concluído 2 dias antes do prazo final, e a equipe adotou-o como ferramenta oficial, resultando em um aumento de 25% na visibilidade do progresso das tarefas do grupo.</li>
+                    </ul>
+
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-primary dark:text-secondary hover:underline font-semibold">Ver Código (GitHub)</a>
+                        <a href="#" class="text-primary dark:text-secondary hover:underline font-semibold">Ver Demo (Deploy)</a>
+                    </div>
+                </div>
+
+                <!-- PROJETO 3: USABILIDADE/FRONT-END (Visualização de Dados) -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg project-link">
+                    <h3 class="text-2xl font-bold text-primary dark:text-secondary mb-3">
+                        3. Landing Page Interativa (Visualização de Dados)
+                    </h3>
+                    <p class="text-sm font-mono text-gray-500 dark:text-gray-400 mb-4">React.js / TypeScript / Chart.js / Tailwind CSS</p>
+                    <p class="mb-4">**Problema e Solução:** O objetivo era transformar um conjunto de dados brutos de pesquisa (Ex: dados de consumo de energia) em uma experiência visualmente atraente e fácil de entender. Desenvolvi uma Landing Page interativa que utilizava gráficos dinâmicos para contar a história dos dados, tornando a informação acessível a um público não-técnico.</p>
+                    
+                    <ul class="space-y-2 text-sm">
+                        <li class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">**Minha Contribuição Específica:** Desenvolvi 100% da interface de usuário e toda a lógica de manipulação de estado (Hooks) no React. Criei 4 componentes reutilizáveis de gráficos, garantindo a acessibilidade (A11y) e a responsividade.</li>
+                        <li class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">**Desafios Técnicos Superados:** O maior desafio foi otimizar a renderização dos gráficos com grandes volumes de dados (mais de 1000 pontos de dados), o que causava lentidão. Resolvi o problema implementando a técnica de **Debounce** na função de redimensionamento e utilizando o hook `useMemo` do React para cachear os dados processados, resultando em uma melhoria de 60% na fluidez da interação.</li>
+                        <li class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">**Resultados e Impacto (Métricas):** O design alcançou uma pontuação de 95/100 no Lighthouse para Acessibilidade e Responsividade. Pesquisas de UX mostraram que os usuários encontraram a informação desejada em 3 cliques ou menos.</li>
+                    </ul>
+
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-primary dark:text-secondary hover:underline font-semibold">Ver Código (GitHub)</a>
+                        <a href="#" class="text-primary dark:text-secondary hover:underline font-semibold">Ver Demo (Deploy)</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção 3: Habilidades Técnicas (Tech Stack) -->
+        <section id="habilidades" class="pt-10">
+            <h2 class="text-3xl font-bold border-b-2 border-primary dark:border-secondary pb-2 mb-8">
+                Habilidades Técnicas
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Categoria 1: Linguagens de Programação -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border-t-4 border-primary dark:border-primary">
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900 dark:text-gray-100">Linguagens de Programação</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-gray-400 font-mono text-sm">
+                        <li>Python</li>
+                        <li>Java (Java 17+)</li>
+                        <li>JavaScript (ES6+)</li>
+                        <li>SQL</li>
+                        <li>C++ (Conceitos de Estruturas de Dados)</li>
+                    </ul>
+                </div>
+
+                <!-- Categoria 2: Frameworks & Libraries -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border-t-4 border-secondary dark:border-secondary">
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900 dark:text-gray-100">Frameworks & Libraries</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-gray-400 font-mono text-sm">
+                        <li>Spring Boot</li>
+                        <li>Node.js (Express)</li>
+                        <li>React</li>
+                        <li>Django/Flask</li>
+                        <li>JUnit/Jest (Testes)</li>
+                    </ul>
+                </div>
+
+                <!-- Categoria 3: Banco de Dados & Armazenamento -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border-t-4 border-primary dark:border-primary">
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900 dark:text-gray-100">Banco de Dados & Armazenamento</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-gray-400 font-mono text-sm">
+                        <li>PostgreSQL</li>
+                        <li>MySQL</li>
+                        <li>MongoDB</li>
+                        <li>Redis (Cache/Estruturas de Dados)</li>
+                    </ul>
+                </div>
+
+                <!-- Categoria 4: DevOps & Versionamento -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border-t-4 border-secondary dark:border-secondary">
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900 dark:text-gray-100">Ferramentas DevOps & Versionamento</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-gray-400 font-mono text-sm">
+                        <li>Git, GitHub (PRs, Issues)</li>
+                        <li>Docker (Básico: Containers)</li>
+                        <li>CI/CD Básico (GitHub Actions)</li>
+                        <li>Terminal Linux</li>
+                    </ul>
+                </div>
+                
+                <!-- Categoria 5: Cloud & Infraestrutura (Colspan) -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border-t-4 border-primary dark:border-primary md:col-span-2 lg:col-span-1">
+                    <h3 class="text-xl font-semibold mb-3 text-gray-900 dark:text-gray-100">Cloud & Infraestrutura</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-gray-400 font-mono text-sm">
+                        <li>Conceitos de Serviços Cloud (AWS/Azure/GCP)</li>
+                        <li>S3 (Armazenamento de Objetos)</li>
+                        <li>Lambdas/Functions (Computação Serverless)</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção 4: Educação -->
+        <section id="educacao" class="pt-10">
+            <h2 class="text-3xl font-bold border-b-2 border-primary dark:border-secondary pb-2 mb-8">
+                Formação e Realizações
+            </h2>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg">
+                <!-- Modelo de Listagem de Educação -->
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+                    [Nome da Sua Instituição Aqui] - [Sua Cidade/Estado]
+                </h3>
+                <p class="text-xl font-semibold text-primary dark:text-secondary mb-4">
+                    Bacharelado em Engenharia de Software
+                </p>
+                <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
+                    Previsão de Formatura: Maio/2026
+                </p>
+                
+                <h4 class="text-lg font-semibold mb-3 text-gray-700 dark:text-gray-200">
+                    Realizações Acadêmicas Chave:
+                </h4>
+                <ul class="list-disc list-inside space-y-3 text-gray-600 dark:text-gray-400 ml-4">
+                    <li>**Transformação 1 (Projeto de Algoritmos):** Desenvolvi e otimizei 4 algoritmos de ordenação e busca (ex: Merge Sort, A*) em C++, atingindo uma complexidade temporal média de O(n log n) e superando a performance do algoritmo baseline em 18% nos testes de carga.</li>
+                    <li>**Transformação 2 (Projeto de Banco de Dados):** Modelei e implementei o esquema de banco de dados (PostgreSQL) para um sistema de gestão de bibliotecas, incluindo 12 tabelas normalizadas, garantindo a integridade referencial e otimizando 5 consultas complexas com índices.</li>
+                    <li>**Transformação 3 (Projeto de Redes):** Configurei e implementei um protocolo de comunicação seguro (TLS/SSL) em uma aplicação cliente-servidor, assegurando a criptografia de 100% dos dados transmitidos, um requisito crítico de segurança.</li>
+                    <!-- Adicione aqui Destaques: GPA [Se for alto, mencione], Participação em [Clube de Programação, Competições, etc.] -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Seção 5: Contato (Footer) -->
+        <section id="contato" class="pt-10 pb-12 text-center border-t border-gray-200 dark:border-gray-700">
+            <h2 class="text-2xl font-bold mb-4">Vamos Construir Algo Juntos!</h2>
+            <p class="mb-6 text-gray-600 dark:text-gray-400">Interessado em ver como posso agregar valor à sua equipe? Conecte-se comigo:</p>
+            <div class="flex justify-center space-x-6">
+                <!-- Links de Contato (Substitua # por seus links reais) -->
+                <a href="#" class="text-xl hover:text-primary dark:hover:text-secondary transition">LinkedIn</a>
+                <a href="#" class="text-xl hover:text-primary dark:hover:text-secondary transition">GitHub</a>
+                <a href="#" class="text-xl hover:text-primary dark:hover:text-secondary transition">SeuEmail@exemplo.com</a>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- JavaScript para o Dark Mode -->
+    <script>
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        
+        // Verifica a preferência do sistema ou o localStorage
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        }
+
+        // Função de toggle
+        darkModeToggle.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
